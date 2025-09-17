@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="course_list" model="ir.ui.view">
+            <field name="name">Course</field>
+            <field name="model">course.course</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="course_name"/>
+                    <field name="status" decoration-success="status=='active'" decoration-danger="status=='passive'" widget="badge"/>
+                    <field name="duration"/>
+                    <field name="price" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="course_form" model="ir.ui.view">
+            <field name="name">Course</field>
+            <field name="model">course.course</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="course_name" widget="statusbar" statusbar_visible="beginner,elementary,intermediate,pro_ielts,ielts"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="course_name"/>
+                                <field name="status"/>
+                            </group>
+                            <group>
+                                <field name="duration"/>
+                                <field name="price"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="course_action" model="ir.actions.act_window">
+            <field name="name">Course</field>
+            <field name="res_model">course.course</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <menuitem id="bristol_academy_course" name="Course" parent="dashboard.bristol_academy_root" action="course_action"/>
+        
+    </data>
+</odoo>
+
+
+

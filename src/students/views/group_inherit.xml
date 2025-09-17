@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="group_form" model="ir.ui.view">
+            <field name="name">Group Form Inherit</field>
+            <field name="model">group.group</field>
+            <field name="inherit_id" ref="group.group_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet/group" position="after">
+                    <notebook>
+                        <page string="O'quvchilar soni">
+                            <field name="student_id">
+                                <list>
+                                    <field name="full_name"/>
+                                    <field name="middle_name"/>
+                                    <field name="gender"/>
+                                    <field name="date_birth"/>
+                                    <field name="id_number"/>
+                                    <field name="phone"/>
+                                    <field name="address"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="group_form" model="ir.ui.view">
+            <field name="name">Group form inherit</field>
+            <field name="model">group.group</field>
+            <field name="inherit_id" ref="group.group_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet/group/group[1]/field[@name='registration_date']" position="before">
+                    <field name="course_id"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>
+

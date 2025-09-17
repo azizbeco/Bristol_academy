@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="dashboard_list" model="ir.ui.view">
+            <field name="name">Dashboard</field>
+            <field name="model">dashboard.dashboard</field>
+            <field name="arch" type="xml">
+                <list duplicate="false" create="false" >
+                    <field name="student_count"/>
+                </list>
+            </field>
+        </record>
+
+
+
+<!--         <record id="dashboard_form" model="ir.ui.view">-->
+<!--            <field name="name">Dashboard</field>-->
+<!--            <field name="model">dashboard.dashboard</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <form>-->
+<!--                    <sheet>-->
+<!--                        <group>-->
+<!--                            <field name="student_count"/>-->
+<!--                        </group>-->
+<!--                    </sheet>-->
+<!--                </form>-->
+<!--            </field>-->
+<!--        </record>-->
+
+
+        <record id="dashboard_action" model="ir.actions.act_window">
+            <field name="name">Dashboard</field>
+            <field name="res_model">dashboard.dashboard</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <menuitem id="bristol_academy_root" name="Bristol_academy" action="dashboard_action"/>
+
+    </data>
+</odoo>
